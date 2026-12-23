@@ -1,0 +1,5 @@
+# Remote state in Azure Storage. Copy to backend.tf and fill in, then run:
+#   terraform init -backend-config=environments/<env>.backend.hcl
+terraform {
+  backend "azurerm" {}
+}
