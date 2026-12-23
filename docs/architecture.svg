@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+  </defs>
+  <rect width="1400" height="860" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">Azure Landing Zone — Terraform reference architecture</text>
+  <text x="40" y="82" font-size="16" fill="#475569">Segmented VNet · private Key Vault · managed-identity App Service · central logging · CI with tflint &amp; Checkov</text>
+
+  <!-- CI lane -->
+  <rect x="40" y="110" width="1320" height="96" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="60" y="138" font-size="14" font-weight="700" fill="#334155">GitHub Actions — terraform-ci (every push / PR)</text>
+  <g font-size="14" fill="#0f172a">
+    <rect x="60" y="152" width="150" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="135" y="176" text-anchor="middle">git push</text>
+    <rect x="250" y="152" width="150" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="325" y="176" text-anchor="middle">terraform fmt</text>
+    <rect x="440" y="152" width="170" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="525" y="176" text-anchor="middle">terraform validate</text>
+    <rect x="650" y="152" width="200" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="750" y="176" text-anchor="middle">tflint (azurerm rules)</text>
+    <rect x="890" y="152" width="200" height="38" rx="8" fill="#fff" stroke="#94a3b8"/><text x="990" y="176" text-anchor="middle">Checkov security scan</text>
+    <rect x="1130" y="152" width="210" height="38" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="1235" y="176" text-anchor="middle" fill="#166534">plan → manual apply</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" marker-end="url(#a)"><path d="M210 171H246"/><path d="M400 171H436"/><path d="M610 171H646"/><path d="M850 171H886"/><path d="M1090 171H1126"/></g>
+
+  <!-- subscription -->
+  <rect x="40" y="232" width="1320" height="590" rx="14" fill="#ffffff" stroke="#0078d4" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="60" y="262" font-size="16" font-weight="700" fill="#0078d4">Azure subscription · region uaenorth · environments: dev / prod (tfvars)</text>
+
+  <!-- rg-network -->
+  <rect x="60" y="282" width="640" height="520" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="80" y="310" font-size="15" font-weight="700" fill="#1e3a8a">rg-lz-dev-network</text>
+  <rect x="80" y="324" width="600" height="380" rx="10" fill="#fff" stroke="#3b82f6"/>
+  <text x="100" y="350" font-size="15" font-weight="700" fill="#1d4ed8">VNet 10.10.0.0/16</text>
+
+  <g font-size="14">
+    <rect x="100" y="366" width="560" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="116" y="390" font-weight="700" fill="#0f172a">snet-app-integration · 10.10.1.0/24</text>
+    <text x="116" y="412" fill="#475569">delegated to Microsoft.Web/serverFarms</text>
+    <rect x="500" y="420" width="146" height="30" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="573" y="440" text-anchor="middle" fill="#991b1b" font-size="13">NSG · deny internet</text>
+
+    <rect x="100" y="474" width="560" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="116" y="498" font-weight="700" fill="#0f172a">snet-private-endpoints · 10.10.2.0/24</text>
+    <rect x="116" y="512" width="200" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="216" y="539" text-anchor="middle" fill="#5b21b6">Private endpoint (vault)</text>
+    <rect x="500" y="528" width="146" height="30" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="573" y="548" text-anchor="middle" fill="#991b1b" font-size="13">NSG · deny internet</text>
+
+    <rect x="100" y="582" width="560" height="104" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="116" y="606" font-weight="700" fill="#0f172a">snet-management · 10.10.3.0/24</text>
+    <text x="116" y="628" fill="#475569">SSH/RDP only from approved VPN CIDRs</text>
+    <text x="116" y="650" fill="#475569">(jump host / self-hosted agent)</text>
+    <rect x="500" y="644" width="146" height="30" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="573" y="664" text-anchor="middle" fill="#991b1b" font-size="13">NSG · allow-list</text>
+  </g>
+  <rect x="80" y="720" width="600" height="62" rx="10" fill="#fff" stroke="#3b82f6"/>
+  <text x="100" y="746" font-size="14" font-weight="700" fill="#0f172a">Private DNS zone · privatelink.vaultcore.azure.net</text>
+  <text x="100" y="768" font-size="13" fill="#475569">linked to the VNet → vault name resolves to its private IP</text>
+
+  <!-- rg-security -->
+  <rect x="740" y="282" width="290" height="300" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="760" y="310" font-size="15" font-weight="700" fill="#4c1d95">rg-lz-dev-security</text>
+  <rect x="760" y="326" width="250" height="168" rx="10" fill="#fff" stroke="#7c3aed"/>
+  <text x="780" y="354" font-size="16" font-weight="700" fill="#5b21b6">Key Vault</text>
+  <g font-size="13" fill="#334155">
+    <text x="780" y="380">• RBAC authorisation</text>
+    <text x="780" y="402">• public network access: off</text>
+    <text x="780" y="424">• soft delete 90 days</text>
+    <text x="780" y="446">• purge protection (prod)</text>
+    <text x="780" y="468">• audit logs → Log Analytics</text>
+  </g>
+
+  <!-- rg-app -->
+  <rect x="1060" y="282" width="280" height="330" rx="12" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="1080" y="310" font-size="15" font-weight="700" fill="#14532d">rg-lz-dev-app</text>
+  <rect x="1080" y="326" width="240" height="44" rx="8" fill="#fff" stroke="#16a34a"/><text x="1200" y="353" text-anchor="middle" font-size="14" fill="#0f172a">App Service plan (Linux)</text>
+  <rect x="1080" y="384" width="240" height="134" rx="10" fill="#fff" stroke="#16a34a"/>
+  <text x="1100" y="410" font-size="16" font-weight="700" fill="#166534">Linux Web App</text>
+  <g font-size="13" fill="#334155">
+    <text x="1100" y="434">• system managed identity</text>
+    <text x="1100" y="456">• HTTPS only · TLS 1.2</text>
+    <text x="1100" y="478">• FTPS off · HTTP/2</text>
+    <text x="1100" y="500">• all outbound via VNet</text>
+  </g>
+  <rect x="1080" y="534" width="240" height="44" rx="8" fill="#fff" stroke="#16a34a"/><text x="1200" y="561" text-anchor="middle" font-size="14" fill="#0f172a">Application Insights</text>
+
+  <!-- rg-monitoring -->
+  <rect x="740" y="642" width="600" height="160" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="760" y="670" font-size="15" font-weight="700" fill="#7c2d12">rg-lz-dev-monitoring</text>
+  <rect x="760" y="686" width="560" height="96" rx="10" fill="#fff" stroke="#f97316"/>
+  <text x="780" y="716" font-size="16" font-weight="700" fill="#9a3412">Log Analytics workspace</text>
+  <text x="780" y="742" font-size="13" fill="#334155">Diagnostic settings: NSGs, Key Vault, Web App · workspace-based App Insights</text>
+  <text x="780" y="764" font-size="13" fill="#334155">Retention: 30 days (dev) / 90 days (prod)</text>
+
+  <!-- connectors -->
+  <path d="M1080 430 H1045 V622 H690 V414 H664" fill="none" stroke="#0078d4" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="840" y="540" font-size="13" fill="#0078d4" font-weight="700"></text>
+  <text x="760" y="614" font-size="12" fill="#0078d4" font-weight="700">VNet integration (app → snet-app-integration)</text>
+  <path d="M316 520 H 720 V 470 H 756" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="560" y="528" font-size="12" fill="#7c3aed" font-weight="700"></text>
+  <path d="M1080 480 H1014" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="760" y="530" font-size="12" fill="#166534" font-weight="700">◀ Web App: Key Vault Secrets User</text>
+  <text x="760" y="548" font-size="12" fill="#166534">managed identity · no secrets in config</text><text x="760" y="566" font-size="12" fill="#5b21b6">◀ private endpoint from snet-private-endpoints</text>
+  <path d="M1200 578 V 682" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M985 494 V 682" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M680 760 H 756" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="684" y="752" font-size="12" fill="#9a3412">NSG logs</text>
+
+  <text x="40" y="846" font-size="13" fill="#64748b">github.com/Adeel2987/terraform-azure-landing-zone · reference architecture by Muhammad Adeel Anwar Shaikh</text>
+</svg>
