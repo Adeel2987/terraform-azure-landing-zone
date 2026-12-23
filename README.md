@@ -8,6 +8,11 @@ A small, secure-by-default **Azure landing zone** written in Terraform: segmente
 
 ## Architecture
 
+![Architecture diagram](docs/architecture.png)
+
+<details>
+<summary>Same diagram as Mermaid (renders on GitHub)</summary>
+
 ```mermaid
 flowchart LR
   subgraph RG_NET[rg-network]
@@ -39,6 +44,8 @@ flowchart LR
   KV -. audit logs .-> LAW
   S1 & S2 & S3 -. NSG logs .-> LAW
 ```
+
+</details>
 
 ## What it builds
 
